@@ -169,8 +169,18 @@ npm run test
 
 ## 👤 作者
 
-wsq <924384288@qq.com>
+WangShaoqi <924384288@qq.com>
 
 ---
 
 如有问题或建议，欢迎提交 Issue 或 Pull Request。
+
+## ☕ 请作者喝杯奶茶
+
+如果这个项目对你有帮助，欢迎请作者喝杯奶茶 🥤
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/RiverGodo/gallery/main/pay.png" alt="请作者喝杯奶茶" width="400">
+</div>
+
+---
