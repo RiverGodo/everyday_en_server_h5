@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,minimum-scale=1,user-scalable=no">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title>英语提分快</title>
+      <!-- 使用CDN加速的CSS文件，配置在vue.config.js下 -->
+    <% for (var i in htmlWebpackPlugin.options.cdn&&htmlWebpackPlugin.options.cdn.css) { %>
+    <link href="<%= htmlWebpackPlugin.options.cdn.css[i] %>" rel="preload" as="style">
+    <link href="<%= htmlWebpackPlugin.options.cdn.css[i] %>" rel="stylesheet">
+    <% } %>
+  
+    <!-- 使用CDN加速的JS文件，配置在vue.config.js下 -->
+    <% for (var i in htmlWebpackPlugin.options.cdn&&htmlWebpackPlugin.options.cdn.js) { %>
+    <link href="<%= htmlWebpackPlugin.options.cdn.js[i] %>" rel="preload" as="script">
+    <% } %>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but everyday_en_server doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+      <!-- 使用CDN加速的JS文件，配置在vue.config.js下 -->
+    <% for (var i in htmlWebpackPlugin.options.cdn&&htmlWebpackPlugin.options.cdn.js) { %>
+    <script src="<%= htmlWebpackPlugin.options.cdn.js[i] %>"></script>
+    <% } %>
+    <!-- built files will be auto injected -->
+    <!-- <script src="https://sfile.tledu100.com/everyday_en_server/dist/rem.js"></script> -->
+    <script src="//res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+    <% if(process.env.NODE_ENV == 'production'){ %>
+        <script src="https://jic.talkingdata.com/app/h5/v1?appid=ED2B07A8EE2B4977ACD7F1CA02F53298&vn=提分快H5&vc=1.0"></script>
+    <% }else{ %>
+        <script src="https://jic.talkingdata.com/app/h5/v1?appid=ED2B07A8EE2B4977ACD7F1CA02F53298&vn=提分快H5测试&vc=1.0"></script>
+    <% } %>
+    
+    <script>
+      ;(function (designWidth, maxWidth) {
+    var doc = document,
+        win = window;
+    var docEl = doc.documentElement;
+    var tid;
+    var rootItem, rootStyle;
+
+    function refreshRem() {
+        var width = docEl.getBoundingClientRect().width;
+        if (!maxWidth) {
+            maxWidth = 540;
+        }
+        ;
+        if (width > maxWidth) {
+            width = maxWidth;
+        }
+        //与淘宝做法不同，直接采用简单的rem换算方法1rem=100px
+        var rem = width * 100 / designWidth;
+        //兼容UC开始
+        rootStyle = "html{font-size:" + rem + 'px !important}';
+        rootItem = document.getElementById('rootsize') || document.createElement("style");
+        if (!document.getElementById('rootsize')) {
+            document.getElementsByTagName("head")[0].appendChild(rootItem);
+            rootItem.id = 'rootsize';
+        }
+        if (rootItem.styleSheet) {
+            rootItem.styleSheet.disabled || (rootItem.styleSheet.cssText = rootStyle)
+        } else {
+            try {
+                rootItem.innerHTML = rootStyle
+            } catch (f) {
+                rootItem.innerText = rootStyle
+            }
+        }
+        //兼容UC结束
+        docEl.style.fontSize = rem + "px";
+    };
+    refreshRem();
+
+    win.addEventListener("resize", function () {
+        clearTimeout(tid); //防止执行两次
+        tid = setTimeout(refreshRem, 300);
+    }, false);
+
+    win.addEventListener("pageshow", function (e) {
+        if (e.persisted) { // 浏览器后退的时候重新计算
+            clearTimeout(tid);
+            tid = setTimeout(refreshRem, 300);
+        }
+    }, false);
+
+    if (doc.readyState === "complete") {
+        doc.body.style.fontSize = "16px";
+    } else {
+        doc.addEventListener("DOMContentLoaded", function (e) {
+            doc.body.style.fontSize = "16px";
+        }, false);
+    }
+})(375, 648);
+    </script>
+  </body>
+</html>

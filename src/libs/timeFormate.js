@@ -1,0 +1,140 @@
+export var datetimetodate = function (datetime) {
+  var date = new Date(datetime)
+  return date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+}
+
+// 时间格式化
+export function dateFormat(date, fmt) {
+  var o = {
+    "M+": date.getMonth() + 1,               //月份   
+    "d+": date.getDate(),                    //日   
+    "h+": date.getHours(),                   //小时   
+    "m+": date.getMinutes(),                 //分   
+    "s+": date.getSeconds(),                 //秒   
+    "q+": Math.floor((date.getMonth() + 3) / 3), //季度   
+    "S": date.getMilliseconds()              //毫秒   
+  };
+  if (/(y+)/.test(fmt)) {
+    fmt = fmt.replace(RegExp.$1, (date.getFullYear() + "").substr(4 - RegExp.$1.length));
+  }
+  for (var k in o) {
+    if (new RegExp("(" + k + ")").test(fmt)) {
+      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+    }
+  }
+  return fmt;
+}
+
+export var datatimetodayandtime = function (start, end) {
+  var startdate = getDate(start);
+  var enddate = getDate(end);
+
+  var result = (startdate.getMonth() + 1) + '/' + startdate.getDate()
+
+  var starthour = startdate.getHours().toString();
+  if (starthour.toString().length == 1) {
+    starthour = '0' + starthour;
+  }
+  var startminute = startdate.getMinutes().toString();
+  if (startminute.toString().length == 1) {
+    startminute = '0' + startminute;
+  }
+
+  result += " " + starthour + ":" + startminute + " - "
+
+  var endhour = enddate.getHours().toString();
+  if (endhour.toString().length == 1) {
+    endhour = '0' + endhour;
+  }
+  var endminute = enddate.getMinutes().toString();
+  if (endminute.toString().length == 1) {
+    endminute = '0' + endminute;
+  }
+
+  result += endhour + ":" + endminute
+
+  return result;
+}
+
+var datetime_to_date_minute = function (datetime) {
+  var date = getDate(datetime);
+  var hour = date.getHours().toString();
+  if (hour.toString().length == 1) {
+    hour = '0' + hour;
+  }
+  var minute = date.getMinutes().toString();
+  if (minute.toString().length == 1) {
+    minute = '0' + minute;
+  }
+  if (Math.abs(getDate() - date) < 3600 * 1000) {
+    return '刚刚'
+  } else if (Math.abs(getDate() - date) < 24 * 3600 * 1000) {
+    return parseInt(Math.abs(getDate() - date) / (3600 * 1000)).toString() + '小时前';
+  } else if (Math.abs(getDate() - date) < 72 * 3600 * 1000) {
+    return parseInt(Math.abs(getDate() - date) / (24 * 3600 * 1000)).toString() + '天前';
+  } else {
+    return (date.getMonth() + 1) + '-' + date.getDate() + ' ' + hour + ':' + minute;
+  }
+}
+
+var secondtominute = function (totalSecond) {
+  var hour = parseInt(totalSecond / 3600);
+  if (hour.toString().length == 1) {
+    hour = '0' + hour;
+  }
+  var minute = parseInt((totalSecond % 3600) / 60);
+  if (minute.toString().length == 1) {
+    minute = '0' + minute;
+  }
+  return hour + ':' + minute;
+}
+
+var secondformat = function (totalSecond) {
+  totalSecond = parseInt(totalSecond);
+  var minute = parseInt(totalSecond / 60);
+  if (minute.toString().length == 1) {
+    minute = '0' + minute;
+  }
+  var second = totalSecond % 60;
+  if (second.toString().length == 1) {
+    second = '0' + second;
+  }
+  return minute + ':' + second;
+}
+
+var isover = function (datetime) {
+  var date = getDate(datetime);
+  if (getDate() - date > 0) {
+    return true;
+  } else {
+    return false
+  }
+}
+
+var comparetime = function (startime,secondtime,endtime) {
+  // startime 开售时间
+  // secondtime 开营时间
+  // endtime 结营时间
+  var dates = getDate();
+  if (dates < getDate(startime)) {
+    return 1
+  } else if(getDate(startime) < dates && dates < getDate(secondtime)){
+    return 2
+  } else if(getDate(secondtime) < dates && dates < getDate(endtime)){
+    return 3
+  }else{
+    return 4
+  }
+}
+
+ 
+
+// module.exports = {
+//   datatimetodayandtime: datatimetodayandtime,
+//   isover: isover,
+//   datetimetodate: datetimetodate,
+//   secondtominute: secondtominute,
+//   secondformat: secondformat,
+//   datetime_to_date_minute: datetime_to_date_minute,
+//   comparetime:comparetime
+// };
